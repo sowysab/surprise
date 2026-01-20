@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Get Well Soon</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", Arial, sans-serif;
+        background: linear-gradient(135deg, #ffd1dc, #ff9eb5);
+        text-align: center;
+        overflow-x: hidden;
+        color: #5a0033;
+    }
+
+    header {
+        background-color: #ff6f91;
+        padding: 20px;
+        color: white;
+    }
+
+    .container {
+        padding: 40px;
+    }
+
+    .box {
+        background-color: #fff0f5;
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 520px;
+        margin: auto;
+        box-shadow: 0 10px 25px rgba(255,105,180,0.3);
+    }
+
+    button {
+        background-color: #ff6f91;
+        border: none;
+        padding: 14px 30px;
+        border-radius: 30px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #ff4f7a;
+    }
+
+    /* Bouquet */
+    .bouquet {
+        display: none;
+        margin-top: 30px;
+        animation: bloom 1.5s ease forwards;
+    }
+
+    .bouquet img {
+        width: 90px;
+        margin: 0 5px;
+    }
+
+    @keyframes bloom {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Falling petals */
+    .petal {
+        position: fixed;
+        top: -10px;
+        font-size: 22px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* Envelope Card */
+    .envelope {
+        display: none;
+        margin: 40px auto;
+        width: 280px;
+        height: 180px;
+        background: #ffb6c1;
+        border-radius: 10px;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .flap {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: #ff8fab;
+        clip-path: polygon(0 0, 100% 0, 50% 50%);
+        transition: transform 0.8s;
+        transform-origin: top;
+    }
+
+    .letter {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        background: #fff;
+        border-radius: 8px;
+        padding: 15px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.8s;
+        color: #8b004f;
+        font-weight: bold;
+    }
+
+    .envelope.open .flap {
+        transform: rotateX(180deg);
+    }
+
+    .envelope.open .letter {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    footer {
+        margin-top: 60px;
+        background-color: #ff6f91;
+        color: white;
+        padding: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💗 GET WELL SOONNNN💗</h1>
+</header>
+
+<div class="container">
+    <div class="box">
+        <h2> whos my strong babyy 💕</h2>
+        <p>Tap the button to open something special.</p>
+        <button onclick="startSurprise()">Click meeeeeee</button>
+    </div>
+
+    <!-- Bouquet -->
+    <div id="bouquet" class="bouquet">
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/765/765560.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+    </div>
+
+    <!-- Envelope -->
+    <div id="envelope" class="envelope" onclick="openEnvelope()">
+        <div class="flap"></div>
+        <div class="letter">
+            🌸 Dear <span id="name"> bubulu </span>,<br><br>
+            Get well soon 💖<br>
+            Wishing you the speediest recovery so that you are strongie againnnn 💐
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Made with love for my love 💕</p>
+</footer>
+
+<script>
+    function startSurprise() {
+        document.getElementById("bouquet").style.display = "block";
+        document.getElementById("envelope").style.display = "block";
+        createPetals();
+    }
+
+    function openEnvelope() {
+        document.getElementById("envelope").classList.toggle("open");
+    }
+
+    function createPetals() {
+        for (let i = 0; i < 25; i++) {
+            let petal = document.createElement("div");
+            petal.className = "petal";
+            petal.innerHTML = "🌸";
+            petal.style.left = Math.random() * 100 + "vw";
+            petal.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(petal);
+
+            setTimeout(() => petal.remove(), 7000);
+        }
+    }
+</script>
+
+</body>
+</html>
